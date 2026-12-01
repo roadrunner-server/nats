@@ -12,9 +12,9 @@ const (
 )
 
 func (c *Driver) unpack(data []byte, headers map[string][]string, item *Item) {
-	err := json.Unmarshal(data, item)
+	err := json.Unmarshal(data, item, json.MatchCaseInsensitiveNames(true))
 	item.headers = headers
-	if err != nil {
+	if err != nil || item.Options == nil {
 		*item = Item{
 			Job:     auto,
 			Ident:   uuid.NewString(),
