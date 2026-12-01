@@ -102,6 +102,78 @@ func TestUnpackRawPayload(t *testing.T) {
 	require.Contains(t, rec.records, "raw payload")
 }
 
+// TestUnpackJSONEdgeCases verifies JSON fallback and case-insensitive key decoding.
+func TestUnpackJSONEdgeCases(t *testing.T) {
+	tests := []struct {
+		name         string
+		data         []byte
+		wantJob      string
+		wantID       string
+		wantBody     []byte
+		wantPriority int64
+		wantGroupID  string
+		wantQueue    string
+		wantRawLog   bool
+	}{
+		{
+			name:         "non-rr json without options",
+			data:         []byte(`{"hello":"world"}`),
+			wantJob:      auto,
+			wantBody:     []byte(`{"hello":"world"}`),
+			wantPriority: 11,
+			wantGroupID:  "test-1",
+			wantQueue:    "stream-1",
+			wantRawLog:   true,
+		},
+		{
+			name:         "json with null options",
+			data:         []byte(`{"job":"x","id":"y","options":null}`),
+			wantJob:      auto,
+			wantBody:     []byte(`{"job":"x","id":"y","options":null}`),
+			wantPriority: 11,
+			wantGroupID:  "test-1",
+			wantQueue:    "stream-1",
+			wantRawLog:   true,
+		},
+		{
+			name:         "case-insensitive rr json",
+			data:         []byte(`{"Job":"some/php/job","ID":"job-1","Payload":"aGk=","Options":{"Priority":5,"Pipeline":"test-1"}}`),
+			wantJob:      "some/php/job",
+			wantID:       "job-1",
+			wantBody:     []byte("hi"),
+			wantPriority: 5,
+			wantGroupID:  "test-1",
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			d, rec := newTestDriver()
+			headers := map[string][]string{"x-nats-subject": {"default-raw.1"}}
+			item := &Item{}
+			d.unpack(tc.data, headers, item)
+
+			require.Equal(t, tc.wantJob, item.Job)
+			require.NotNil(t, item.Options)
+			require.Equal(t, tc.wantBody, item.Body())
+			require.Equal(t, tc.wantPriority, item.Priority())
+			require.Equal(t, tc.wantGroupID, item.GroupID())
+			require.Equal(t, tc.wantQueue, item.Options.Queue)
+			require.Equal(t, headers, item.Headers())
+			if tc.wantID != "" {
+				require.Equal(t, tc.wantID, item.ID())
+			} else {
+				require.NotEmpty(t, item.ID())
+			}
+			if tc.wantRawLog {
+				require.Contains(t, rec.records, "raw payload")
+			} else {
+				require.Empty(t, rec.records)
+			}
+		})
+	}
+}
+
 func TestItemContext(t *testing.T) {
 	item := &Item{
 		Job:     "some/php/namespace",
