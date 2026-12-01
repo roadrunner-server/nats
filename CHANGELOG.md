@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.2](https://github.com/roadrunner-server/nats/compare/v6.0.1...v6.0.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **nats:** guard nil options and match keys case-insensitively on unpack ([#313](https://github.com/roadrunner-server/nats/issues/313)) ([21165f2](https://github.com/roadrunner-server/nats/commit/21165f2f70a13e9b8ff435ee74050ea1fc5a8f88))
+
 ## 6.0.1 (2026-12-01)
 
 ### 🎯 Core
