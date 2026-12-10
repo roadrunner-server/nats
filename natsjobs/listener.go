@@ -7,7 +7,6 @@ import (
 	"uuid"
 
 	"github.com/nats-io/nats.go/jetstream"
-	"go.opentelemetry.io/otel/propagation"
 )
 
 // blocking
@@ -78,7 +77,7 @@ func (c *Driver) listenerStart() { //nolint:gocognit
 				item := &Item{}
 				c.unpack(m.Data(), m.Headers(), item)
 
-				ctx := c.prop.Extract(context.Background(), propagation.HeaderCarrier(item.headers))
+				ctx := c.prop.Extract(context.Background(), headerCarrier(item.headers))
 				ctx, span := c.tracer.Tracer(tracerName).Start(ctx, "nats_listener")
 
 				// set queue and pipeline
@@ -133,7 +132,9 @@ func (c *Driver) listenerStart() { //nolint:gocognit
 				}
 				item.headers[subjectHeaderKey] = []string{m.Subject()}
 
-				c.prop.Inject(ctx, propagation.HeaderCarrier(item.headers))
+				if span.IsRecording() {
+					c.prop.Inject(ctx, headerCarrier(item.headers))
+				}
 				c.queue.Insert(item)
 				span.End()
 
