@@ -17,6 +17,7 @@ import (
 	"go.opentelemetry.io/otel/propagation"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/trace"
+	"go.opentelemetry.io/otel/trace/noop"
 )
 
 const (
@@ -38,7 +39,7 @@ type Driver struct {
 	// system
 	log       *slog.Logger
 	queue     jobs.Queue
-	tracer    *sdktrace.TracerProvider
+	tracer    trace.TracerProvider
 	prop      propagation.TextMapPropagator
 	listeners atomic.Uint32
 	pipeline  atomic.Pointer[jobs.Pipeline]
@@ -81,8 +82,9 @@ func FromConfig(_ context.Context, tracer *sdktrace.TracerProvider, configKey st
 		return nil, errors.E(op, errors.Str("no global nats configuration, global configuration should contain NATS URL"))
 	}
 
-	if tracer == nil {
-		tracer = sdktrace.NewTracerProvider()
+	var tp trace.TracerProvider = noop.NewTracerProvider()
+	if tracer != nil {
+		tp = tracer
 	}
 
 	prop := propagation.NewCompositeTextMapPropagator(propagation.TraceContext{}, propagation.Baggage{}, jprop.Jaeger{})
@@ -131,7 +133,7 @@ func FromConfig(_ context.Context, tracer *sdktrace.TracerProvider, configKey st
 	}
 
 	cs := &Driver{
-		tracer: tracer,
+		tracer: tp,
 		prop:   prop,
 		log:    log,
 		stopCh: make(chan struct{}, 1),
@@ -171,8 +173,9 @@ func FromPipeline(_ context.Context, tracer *sdktrace.TracerProvider, pipe jobs.
 		return nil, errors.E(op, err)
 	}
 
-	if tracer == nil {
-		tracer = sdktrace.NewTracerProvider()
+	var tp trace.TracerProvider = noop.NewTracerProvider()
+	if tracer != nil {
+		tp = tracer
 	}
 
 	prop := propagation.NewCompositeTextMapPropagator(propagation.TraceContext{}, propagation.Baggage{}, jprop.Jaeger{})
@@ -213,7 +216,7 @@ func FromPipeline(_ context.Context, tracer *sdktrace.TracerProvider, pipe jobs.
 	}
 
 	cs := &Driver{
-		tracer: tracer,
+		tracer: tp,
 		prop:   prop,
 		log:    log,
 		queue:  pq,
@@ -242,7 +245,7 @@ func FromPipeline(_ context.Context, tracer *sdktrace.TracerProvider, pipe jobs.
 func (c *Driver) Push(ctx context.Context, job jobs.Message) error {
 	const op = errors.Op("nats_consumer_push")
 
-	ctx, span := trace.SpanFromContext(ctx).TracerProvider().Tracer(tracerName).Start(ctx, "nats_push")
+	ctx, span := c.tracer.Tracer(tracerName).Start(ctx, "nats_push")
 	defer span.End()
 
 	if job.Delay() > 0 {
@@ -250,7 +253,12 @@ func (c *Driver) Push(ctx context.Context, job jobs.Message) error {
 	}
 
 	j := fromJob(job)
-	c.prop.Inject(ctx, propagation.HeaderCarrier(j.headers))
+	if span.IsRecording() {
+		if j.headers == nil {
+			j.headers = make(map[string][]string, 2)
+		}
+		c.prop.Inject(ctx, headerCarrier(j.headers))
+	}
 
 	data, err := json.Marshal(j)
 	if err != nil {
