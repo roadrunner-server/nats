@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.3](https://github.com/roadrunner-server/nats/compare/v6.0.2...v6.0.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **otel:** propagate trace headers case-insensitively and use noop fallback ([#320](https://github.com/roadrunner-server/nats/issues/320)) ([528c1f2](https://github.com/roadrunner-server/nats/commit/528c1f29011cba5657511e003d9d96a3ff9c495f))
+
 ## [6.0.2](https://github.com/roadrunner-server/nats/compare/v6.0.1...v6.0.2) (2026-12-01)
 
 
