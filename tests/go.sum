@@ -72,8 +72,8 @@ github.com/roadrunner-server/goridge/v4 v4.0.2 h1:oglD9obOixdW0uAXxjt7PZIpcz2JEF
 github.com/roadrunner-server/goridge/v4 v4.0.2/go.mod h1:3SZ4+hORu31t5jmFnSMeRlWsyDA1EJwLBgdJ9+dPYRs=
 github.com/roadrunner-server/informer/v6 v6.0.0 h1:h4J1fvbUYJJQ9pxIFw2BCAjFCGOr85N/SPoeOwabxVA=
 github.com/roadrunner-server/informer/v6 v6.0.0/go.mod h1:289u6hnZCwzHSR+V1OIYkPScC0Zbb2lKKoNDgpSfZqg=
-github.com/roadrunner-server/jobs/v6 v6.1.2 h1:KItcbsY9E5Pf6hUTg7hY2yDA8hVuKWhiCI93y/smsLs=
-github.com/roadrunner-server/jobs/v6 v6.1.2/go.mod h1:wlcfjVNFi3N6JnXMt0nQ4RehBKLGjndJcyhSnBFyn00=
+github.com/roadrunner-server/jobs/v6 v6.2.0 h1:A/0kLtN8g38QHqGizNdnbR3ITXx2+z1sK7t8Y5m+hzQ=
+github.com/roadrunner-server/jobs/v6 v6.2.0/go.mod h1:rn50mBUCK7JjDvQ2XOPgF+SkKHXseGBWliG/wLN01ck=
 github.com/roadrunner-server/logger/v6 v6.0.1 h1:7X5iBGQyDigxSiu/yYRlhBdOmDXk0riWW1hRdaPFo/s=
 github.com/roadrunner-server/logger/v6 v6.0.1/go.mod h1:jios7/abDpMj3bwvT7pn/KBaFxy/0+IQth4PMzjHbBU=
 github.com/roadrunner-server/pool/v2 v2.0.1 h1:xYJZCdbNkqi6tn38vxxCcsC6Vj+zSFK6vL6fS7nGHn0=
