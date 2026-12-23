@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.0.4 (2026-12-23)
+
+### 🎯 Core
+
+- 📦 **Dependencies**: Update `github.com/nats-io/nkeys` to `v0.5.1`, `github.com/klauspost/compress` to `v1.21.0`, `golang.org/x/crypto` to `v0.62.0`, `google.golang.org/genproto`, and test dependencies.
+
 ## 6.0.3 (2026-12-11)
 
 ### 🎯 Core
