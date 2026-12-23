@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.4](https://github.com/roadrunner-server/nats/compare/v6.0.3...v6.0.4) (2026-12-23)
+
+
+### Miscellaneous Chores
+
+* **release:** prepare v6.0.4 release ([7f9fd59](https://github.com/roadrunner-server/nats/commit/7f9fd593fe02bbc9792a2650a8deab3a2b166151))
+
 ## 6.0.3 (2026-12-11)
 
 ### 🎯 Core
