@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.0.5 (2026-12-29)
+
+### 🎯 Core
+
+- 📦 **Dependencies**: Update `github.com/roadrunner-server/endure/v2` to `v2.7.3` and refresh test dependencies.
+
 ## 6.0.4 (2026-12-23)
 
 ### 🎯 Core
