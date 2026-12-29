@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.0.5](https://github.com/roadrunner-server/nats/compare/v6.0.4...v6.0.5) (2026-12-29)
+
+
+### Miscellaneous Chores
+
+* **deps:** update endure to v2.7.3 ([bfe2e9f](https://github.com/roadrunner-server/nats/commit/bfe2e9fec99fb207e96bf4efebfefd11f4f708b5))
+
 ## 6.0.4 (2026-12-23)
 
 ### 🎯 Core
