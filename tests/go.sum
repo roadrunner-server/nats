@@ -80,8 +80,8 @@ github.com/roadrunner-server/pool/v2 v2.1.0 h1:asLGZV9dbxD14sZ5t/Eaxf14GUDwqS4xU
 github.com/roadrunner-server/pool/v2 v2.1.0/go.mod h1:UBao66hA43zhBh0rMmPHpcSqYAnGH3+gf15RNvC2TPc=
 github.com/roadrunner-server/priority_queue v1.2.0 h1:d886ba17GnE2WQ8NI+bwPNpyyqbqbV99tOSiMXheykI=
 github.com/roadrunner-server/priority_queue v1.2.0/go.mod h1:sjFW0tQK3NSdiPFmuUty0fMydHGg50YoMjfN/EpZIdw=
-github.com/roadrunner-server/resetter/v6 v6.0.0 h1:EIsV+ycJ1309CoyO1NcSNKGzbeRnIhGsQaVP30XxQh0=
-github.com/roadrunner-server/resetter/v6 v6.0.0/go.mod h1:JtohrcwpIM+Hx8b0vn1T3DIn1v4o7XgI6sG8IpAiEdU=
+github.com/roadrunner-server/resetter/v6 v6.0.1 h1:3Bwja8JaRYkIQpBvrKSiyEf8SAL3wiUGz3z1zm50jxM=
+github.com/roadrunner-server/resetter/v6 v6.0.1/go.mod h1:+ayDFOAGoh5MSLu+BjmxLnsTb1g+XZ8vR01oGyuC7VM=
 github.com/roadrunner-server/rpc/v6 v6.1.1 h1:FGaDU4BnJKBiRRbeelvKYcxaU6CZ+MSUy3GZmDw6mKw=
 github.com/roadrunner-server/rpc/v6 v6.1.1/go.mod h1:M+JBIuldFrcwJg1YwRb+76xDHznorhJilTdZhAYfTt4=
 github.com/roadrunner-server/server/v6 v6.2.1 h1:dmBOhklfyV9p2flQvDe3o49Mc2TBGyMLQ/yJCj3x5Hg=
