@@ -17,7 +17,7 @@ require (
 	github.com/roadrunner-server/logger/v6 v6.0.1
 	github.com/roadrunner-server/nats/v6 v6.0.4
 	github.com/roadrunner-server/resetter/v6 v6.0.0
-	github.com/roadrunner-server/rpc/v6 v6.1.0
+	github.com/roadrunner-server/rpc/v6 v6.1.1
 	github.com/roadrunner-server/server/v6 v6.2.1
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/otel/sdk v1.48.0
